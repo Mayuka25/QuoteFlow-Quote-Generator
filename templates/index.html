@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b1c">
+
+    <title>QuoteFlow | Words That Inspire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <div class="particles" id="particles"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            Quote<span>Flow</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home" class="nav-link active">Discover</a>
+            <a href="#history" class="nav-link">My Collection</a>
+        </div>
+
+        <div class="nav-right">
+            <span class="live-indicator"></span>
+            <span class="nav-status">Your daily inspiration</span>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span>✧</span> A LITTLE INSPIRATION GOES A LONG WAY
+                </div>
+
+                <h1>
+                    Words have the<br>
+                    power to <span>move you.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover meaningful thoughts, timeless wisdom,
+                    and powerful words from inspiring minds around the world.
+                </p>
+
+            </div>
+
+
+            <!-- QUOTE DISPLAY -->
+            <div class="quote-container">
+
+                <div class="quote-top">
+                    <span class="quote-label">
+                        <span class="sparkle">✦</span>
+                        YOUR MOMENT OF INSPIRATION
+                    </span>
+
+                    <span class="quote-number" id="quoteNumber">
+                        QUOTE OF THE MOMENT
+                    </span>
+                </div>
+
+                <div class="quote-symbol">“</div>
+
+                <div id="quoteContent" class="quote-content">
+                    Your next favourite quote is waiting to be discovered.
+                </div>
+
+                <div class="quote-divider"></div>
+
+                <div class="quote-bottom">
+
+                    <div class="author-info">
+                        <span class="author-line"></span>
+                        <div>
+                            <p class="author-label">WORDS BY</p>
+                            <h3 id="quoteAuthor">Unknown</h3>
+                        </div>
+                    </div>
+
+                    <div class="quote-actions">
+
+                        <button class="icon-btn" id="copyBtn" title="Copy quote">
+                            ⧉
+                        </button>
+
+                        <button class="icon-btn" id="shareBtn" title="Share quote">
+                            ↗
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="main-actions">
+
+                <button class="generate-btn" id="generateBtn">
+                    <span>✦</span>
+                    <span id="generateText">Discover a Quote</span>
+                    <span class="arrow">→</span>
+                </button>
+
+                <p class="action-hint">
+                    A new thought. A new perspective. Every click.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-section">
+
+            <div class="stat-card">
+                <div class="stat-icon">✧</div>
+                <div>
+                    <h2 id="totalQuotes">0</h2>
+                    <p>Quotes Discovered</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">♡</div>
+                <div>
+                    <h2 id="favoriteCount">0</h2>
+                    <p>Favourite Quotes</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">∞</div>
+                <div>
+                    <h2>∞</h2>
+                    <p>Infinite Inspiration</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section class="history-section" id="history">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        <span>✦</span> YOUR PERSONAL SPACE
+                    </div>
+
+                    <h2>Collected <span>Thoughts.</span></h2>
+
+                    <p class="section-description">
+                        Every quote you discover, saved in one place.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- HISTORY CONTROLS -->
+            <div class="history-controls">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search quotes or authors..."
+                    >
+                </div>
+
+                <div class="filter-buttons">
+
+                    <button class="filter-btn active" data-filter="all">
+                        All Quotes
+                    </button>
+
+                    <button class="filter-btn" data-filter="favorites">
+                        ♡ Favorites
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUOTE HISTORY -->
+            <div class="history-grid" id="historyGrid">
+
+                <div class="empty-state">
+                    <div class="empty-icon">✧</div>
+                    <h3>Your collection awaits</h3>
+                    <p>Generate your first quote to start collecting inspiration.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM CTA -->
+        <section class="closing-section">
+
+            <div class="closing-symbol">✧</div>
+
+            <h2>
+                Let words become<br>
+                <span>your inspiration.</span>
+            </h2>
+
+            <p>
+                Sometimes, all it takes is one sentence to change your perspective.
+            </p>
+
+            <a href="#home" class="back-top">
+                Back to discovery ↑
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+
+    <!-- CONFIRM DELETE MODAL -->
+    <div class="modal-overlay" id="deleteModal">
+
+        <div class="confirm-modal">
+
+            <div class="modal-icon">✦</div>
+
+            <h3>Remove this quote?</h3>
+
+            <p>This quote will be removed from your collection.</p>
+
+            <div class="modal-buttons">
+                <button class="cancel-btn" id="cancelDelete">Cancel</button>
+                <button class="confirm-btn" id="confirmDelete">Delete</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <p>Made with <span>✦</span> and a little inspiration.</p>
+        <p>QUOTEFLOW © 2026</p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
